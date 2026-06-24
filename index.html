@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>БиОТ — Потребность в обучении</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Потребность в обучении по безопасности и охране труда (БиОТ)</h1>
+    <p class="subtitle">Заявка на обучение сотрудников</p>
+  </header>
+
+  <main>
+    <section class="instructions">
+      <h2>Инструкция по заполнению</h2>
+      <ul>
+        <li>Заполните строки по каждому работнику. Незаполненные строки не обрабатываются.</li>
+        <li>Для <strong>офисных</strong> работников обязательны только <em>БиОТ</em> и <em>ПТМ</em>.</li>
+        <li>Для <strong>технических</strong> работников доступны все виды обучения.</li>
+      </ul>
+
+      <div class="matrix-table-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Тип работника</th>
+              <th>БиОТ</th>
+              <th>ПТМ</th>
+              <th>Электробезопасность</th>
+              <th>Работа на высоте</th>
+              <th>Стропальщик</th>
+              <th>Пром. безопасность</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ОФИСНЫЙ</td>
+              <td class="yes">✓</td><td class="yes">✓</td>
+              <td class="no">—</td><td class="no">—</td>
+              <td class="no">—</td><td class="no">—</td>
+            </tr>
+            <tr>
+              <td>ТЕХНИЧЕСКИЙ</td>
+              <td class="yes">✓</td><td class="yes">✓</td>
+              <td class="yes">✓</td><td class="yes">✓</td>
+              <td class="yes">✓</td><td class="yes">✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <div class="toolbar">
+        <h2>Заявка на обучение</h2>
+        <div class="actions">
+          <button id="addRowBtn" class="btn btn-primary">+ Добавить сотрудника</button>
+          <button id="exportBtn" class="btn btn-secondary">Экспорт CSV</button>
+          <button id="clearBtn" class="btn btn-danger">Очистить всё</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="requestTable">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Регион</th>
+              <th>Структурное подразделение</th>
+              <th>Тип работника</th>
+              <th>Должность</th>
+              <th>ФИО работника</th>
+              <th>Сот. телефон</th>
+              <th>БиОТ <span class="req">обяз.</span></th>
+              <th>ПТМ <span class="req">обяз.</span></th>
+              <th>Электробезопасность</th>
+              <th>Работа на высоте</th>
+              <th>Стропальщик</th>
+              <th>Пром. безопасность</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <p class="table-note">⚠️ Срок подачи заявки — согласно графику обучения.</p>
+    </section>
+
+    <section class="reference">
+      <h2>Справочник видов обучения</h2>
+      <div class="ref-cards">
+        <div class="ref-card">
+          <h3>БиОТ</h3>
+          <p><strong>Безопасность и охрана труда</strong></p>
+          <p>Для кого: все работники</p>
+          <p>Срок действия: 3 года</p>
+          <p>Орган: Аккредитованный учебный центр МТиСЗН РК</p>
+          <p class="note">Первичное + повторное каждые 3 года</p>
+        </div>
+        <div class="ref-card">
+          <h3>ПТМ</h3>
+          <p><strong>Пожарно-технический минимум</strong></p>
+          <p>Для кого: все работники</p>
+          <p>Срок действия: 3 года</p>
+          <p>Орган: Учебный центр МЧС РК</p>
+          <p class="note">Согласно Правилам ПБ РК</p>
+        </div>
+        <div class="ref-card">
+          <h3>Электробезопасность</h3>
+          <p><strong>I–V группа допуска</strong></p>
+          <p>Для кого: технические работники, связанные с эл. оборудованием</p>
+          <p>Срок действия: 1 год</p>
+          <p>Орган: Комиссия предприятия / Энергонадзор</p>
+          <p class="note">Группа допуска зависит от должности</p>
+        </div>
+        <div class="ref-card">
+          <h3>Работа на высоте</h3>
+          <p><strong>Высота &gt; 1,8 м</strong></p>
+          <p>Для кого: работники, выполняющие работы на высоте</p>
+          <p>Срок действия: 3 года</p>
+          <p>Орган: Аккредитованный учебный центр</p>
+          <p class="note">Удостоверение с фото</p>
+        </div>
+        <div class="ref-card">
+          <h3>Стропальщик</h3>
+          <p><strong>Стропальные работы</strong></p>
+          <p>Для кого: работники, выполняющие стропальные работы</p>
+          <p>Срок действия: 1 год</p>
+          <p>Орган: Аккредитованный учебный центр</p>
+          <p class="note">Необходим медосмотр</p>
+        </div>
+        <div class="ref-card">
+          <h3>Пром. безопасность</h3>
+          <p><strong>Промышленная безопасность</strong></p>
+          <p>Для кого: технические работники на ОПО</p>
+          <p>Срок действия: 5 лет</p>
+          <p>Орган: Уполномоченный орган в области пром. безопасности</p>
+          <p class="note">Аттестация для ответственных лиц</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
